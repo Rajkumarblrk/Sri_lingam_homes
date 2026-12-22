@@ -1,0 +1,49 @@
+/* Combined projects page. Buttons, header and footer styles come from ../home.css */
+.home .p-hero { background: var(--red); color: #fff; padding: 56px 0 60px }
+.home .p-hero h1 { font-size: clamp(2.7rem, 6vw, 5.4rem); line-height: 1.05; margin: 10px 0 14px; animation: h-fade .7s var(--out) both }
+.home .p-hero p { margin: 0; max-width: 560px; font-size: 16px; animation: h-fade .7s .15s both }
+.home .p-crumb { font-size: 13px; font-weight: 700 }
+.home .p-crumb a:hover { text-decoration: underline }
+
+.home .p-board { padding: 0 0 70px; scroll-margin-top: 100px }
+.home .p-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; padding: 28px 0 }
+.home .p-tabs { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--concrete); isolation: isolate }
+.home .p-tabs::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 0; width: calc(100% / 4); background: var(--charcoal); transform: translateX(calc(var(--tab) * 100%)); transition: transform .5s var(--ease) }
+.home .p-tab { position: relative; overflow: hidden; border: 0; background: none; padding: 16px 30px; min-width: 150px; font: 700 15px Archivo, Manrope, sans-serif; color: var(--charcoal); transition: color .3s }
+.home .p-tab[aria-pressed="true"] { color: #fff }
+.home .p-tab:hover[aria-pressed="false"] { color: var(--red) }
+.home .p-tab span { margin-left: 8px; font-size: 12px; opacity: .7 }
+.home .p-chips { display: flex; flex-wrap: wrap; gap: 8px }
+.home .p-chip { position: relative; overflow: hidden; border: 1px solid var(--rule); background: #fff; color: var(--charcoal); padding: 9px 15px; font-weight: 700; font-size: 13px; transition: transform .2s, border-color .2s, background .25s, color .25s }
+.home .p-chip:hover { border-color: var(--red); transform: translateY(-2px) }
+.home .p-chip:active { transform: scale(.95) }
+.home .p-chip[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff }
+
+.home main ul.p-list { display: grid; gap: 22px }
+.home .p-card { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); border: 1px solid var(--rule); scroll-margin-top: 110px; animation: p-slide .7s calc(var(--i) * .12s) var(--out) both; transition: border-color .3s, box-shadow .3s }
+.home .p-card:nth-child(even) { animation-name: p-slide-back }
+.home .p-card:hover { border-color: var(--red); box-shadow: 0 16px 36px rgba(20, 25, 30, .09) }
+.home .p-card .visual-photo { min-height: 270px }
+.home .p-card .visual-photo img { transition: transform .7s var(--out) }
+.home .p-card:hover img { transform: scale(1.07) }
+.home .p-body { display: flex; flex-direction: column; padding: 28px 32px }
+.home main .p-body h2 { font-size: clamp(1.4rem, 2.4vw, 2rem); margin-bottom: 10px }
+.home .p-area { font-size: 13px; font-weight: 700; color: var(--red); margin-bottom: 6px }
+.home .p-facts { font-weight: 700; font-size: 13px }
+.home .p-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-top: auto; padding-top: 18px; border-top: 1px solid var(--rule) }
+.home .p-foot strong { font-size: 13px }
+.home .p-message { padding: 34px; background: var(--concrete); text-align: center }
+.home .p-message a { color: var(--red); text-decoration: underline }
+.home .p-note { margin: 26px 0 0; font-size: 12px; color: var(--muted) }
+@keyframes p-slide { from { opacity: 0; transform: translateX(-70px) } to { opacity: 1; transform: none } }
+@keyframes p-slide-back { from { opacity: 0; transform: translateX(70px) } to { opacity: 1; transform: none } }
+
+@media (max-width: 690px) {
+  .home .p-hero { padding: 38px 0 42px }
+  .home .p-tabs { width: 100% }
+  .home .p-tab { min-width: 0; padding: 14px 2px; font-size: 13px }
+  .home .p-tab span { display: none }
+  .home .p-card { grid-template-columns: 1fr }
+  .home .p-card .visual-photo { min-height: 210px }
+  .home .p-body { padding: 22px 18px }
+}
